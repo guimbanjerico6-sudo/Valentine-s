@@ -1,0 +1,24 @@
+.grass-container {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 25vh;
+  overflow: hidden;
+  z-index: 60; /* Frontmost layer */
+  pointer-events: none;
+}
+
+.grass-blade {
+  position: absolute;
+  bottom: 0;
+  width: 1.2vmin;
+  border-radius: 50% 50% 0 0;
+  transform-origin: bottom center;
+  clip-path: polygon(10% 100%, 90% 100%, 50% 0%); /* Sharp point */
+  animation: sway-grass ease-in-out infinite alternate;
+}
+
+@keyframes sway-grass {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
+}

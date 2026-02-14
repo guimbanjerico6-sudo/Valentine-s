@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Playfair+Display:wght@400;500&display=swap');
+
+.valentines-text-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  animation: fade-in-text 2.5s ease-out 3.5s forwards;
+}
+
+.valentines-title {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  line-height: 1.1;
+}
+
+.word {
+  display: block;
+  color: #fff;
+  text-shadow: 
+    0 0 20px rgba(251, 207, 232, 0.4),
+    0 0 40px rgba(249, 168, 212, 0.25),
+    0 0 60px rgba(236, 72, 153, 0.15),
+    0 2px 4px rgba(0, 0, 0, 0.3);
+  animation: text-breathe 6s ease-in-out infinite;
+  transition: all 0.8s ease;
+}
+
+.word-1 {
+  animation-delay: 0s;
+  font-size: 0.75em;
+  letter-spacing: 0.25em;
+  font-weight: 300;
+  opacity: 0.95;
+}
+
+.word-2 {
+  font-size: 1em;
+  font-weight: 400;
+  animation-delay: 1s;
+  letter-spacing: 0.15em;
+  font-family: 'Playfair Display', serif;
+  opacity: 1;
+}
+
+.word-3 {
+  animation-delay: 2s;
+  font-size: 0.75em;
+  letter-spacing: 0.25em;
+  font-weight: 300;
+  opacity: 0.95;
+}
+
+.heart-divider {
+  margin-top: 1.2rem;
+  opacity: 0;
+  animation: fade-in-heart 2s ease-out 4.8s forwards;
+}
+
+.heart {
+  display: inline-block;
+  font-size: 1.6rem;
+  color: #f9a8d4;
+  text-shadow: 
+    0 0 15px rgba(249, 168, 212, 0.6),
+    0 0 25px rgba(236, 72, 153, 0.4),
+    0 0 35px rgba(219, 39, 119, 0.2);
+  animation: heart-gentle-beat 3s ease-in-out infinite;
+}
+
+/* Smooth Animations - No Brownout Effect! */
+@keyframes fade-in-text {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes fade-in-heart {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Super smooth breathing effect - walang brownout! */
+@keyframes text-breathe {
+  0%, 100% {
+    text-shadow: 
+      0 0 20px rgba(251, 207, 232, 0.4),
+      0 0 40px rgba(249, 168, 212, 0.25),
+      0 0 60px rgba(236, 72, 153, 0.15),
+      0 2px 4px rgba(0, 0, 0, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 
+      0 0 25px rgba(251, 207, 232, 0.5),
+      0 0 50px rgba(249, 168, 212, 0.3),
+      0 0 75px rgba(236, 72, 153, 0.2),
+      0 2px 6px rgba(0, 0, 0, 0.3);
+    transform: scale(1.015);
+  }
+}
+
+/* Gentle heart beat - romantic lang */
+@keyframes heart-gentle-beat {
+  0%, 100% {
+    transform: scale(1);
+    text-shadow: 
+      0 0 15px rgba(249, 168, 212, 0.6),
+      0 0 25px rgba(236, 72, 153, 0.4),
+      0 0 35px rgba(219, 39, 119, 0.2);
+  }
+  14% {
+    transform: scale(1.08);
+    text-shadow: 
+      0 0 18px rgba(249, 168, 212, 0.7),
+      0 0 30px rgba(236, 72, 153, 0.5),
+      0 0 40px rgba(219, 39, 119, 0.25);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.08);
+  }
+  70%, 100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive - still kilig on mobile */
+@media (max-width: 768px) {
+  .valentines-title {
+    font-size: clamp(1.8rem, 8vw, 3.5rem);
+    letter-spacing: 0.12em;
+  }
+  
+  .heart {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .valentines-title {
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+    letter-spacing: 0.1em;
+  }
+  
+  .word-1, .word-3 {
+    letter-spacing: 0.15em;
+  }
+  
+  .word-2 {
+    letter-spacing: 0.1em;
+  }
+  
+  .heart {
+    font-size: 1.2rem;
+  }
+}

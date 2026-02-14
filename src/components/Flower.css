@@ -1,0 +1,56 @@
+/* --- Cinematic Entrance --- */
+@keyframes stem-grow {
+  0% { transform: scaleY(0); opacity: 0; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes bloom-pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes leaf-unfold {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  100% { transform: scale(1) rotate(var(--r)); opacity: 1; }
+}
+
+/* --- Continuous Ambient Motion --- */
+@keyframes sway-gentle {
+  0% { transform: rotate(-2deg); }
+  100% { transform: rotate(2deg); }
+}
+
+@keyframes float-petals {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+  100% { transform: translateY(0px); }
+}
+
+.flower-root {
+  position: absolute;
+  bottom: 0;
+  transform-origin: bottom center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+
+.stem-wrapper {
+  transform-origin: bottom center;
+  animation: stem-grow 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0; /* Starts hidden */
+}
+
+.flower-head {
+  transform-origin: bottom center;
+  animation: bloom-pop 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+}
+
+/* SVG Styling */
+.svg-flower {
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(0,0,0,0.3));
+}
